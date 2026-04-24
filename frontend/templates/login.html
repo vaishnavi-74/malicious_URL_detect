@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SecureLink - Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            height: 100vh;
+            background: url('https://media.istockphoto.com/id/1410871938/photo/abstract-warning-of-a-detected-malware-program.jpg?s=612x612&w=0&k=20&c=0dnL_ZS6GsXE9Y9p7F5dZ2_alKVXFZ0fqR_VXc2BQp4=') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: Arial, sans-serif;
+        }
+        .login-container {
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .login-form {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 10px;
+            color: #fff;
+            width: 300px;
+            text-align: center;
+        }
+        .input-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            outline: none;
+            font-size: 14px;
+        }
+        .options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            margin-bottom: 20px;
+        }
+        .options a {
+            color: #ddd;
+            text-decoration: none;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #ff4f99;
+            border: none;
+            border-radius: 5px;
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        button:hover {
+            background: #e03e80;
+        }
+        .flash-message {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            font-size: 14px;
+            text-align: center;
+        }
+        .flash-success { color: #00ff00; }
+        .flash-danger { color: #ff4f99; }
+        .flash-info { color: #1e90ff; }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-form">
+            <h2>SecureLink Login</h2>
+
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div>
+                        {% for category, message in messages %}
+                            <div class="flash-message flash-{{ category }}">{{ message }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <!-- User Login Form -->
+            <form method="POST" action="{{ url_for('login') }}">
+    <div class="input-group">
+        <label for="email">Enter your email</label>
+        <input type="email" name="email" placeholder="Enter your email" style="color:#000; background:#fff;"required />
+    </div>
+    <div class="input-group">
+        <label for="password">Enter your password</label>
+        <input type="password" id="password" name="password" placeholder="Password" style="color:#000; background:#fff;" required />
+    </div>
+    <div class="options">
+        <label><input type="checkbox" name="remember" /> Remember me</label>
+    </div>
+    <button type="submit">Log In</button>
+</form>
+
+<!-- Admin login link -->
+<p style="margin-top: 15px;">
+    Admin? <a href="{{ url_for('testadmin') }}" style="color:#ff4f99; text-decoration:underline;">Login here</a>
+</p>
+
+        </div>
+    </div>
+</body>
+</html>

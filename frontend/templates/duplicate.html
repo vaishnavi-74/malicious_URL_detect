@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Admin Login with History</title>
+    <style>
+        body {
+            height: 100vh;
+            background: linear-gradient(135deg, #2d8cf0, #ff4f99);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: Arial, sans-serif;
+            color: #fff;
+        }
+        .container {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 30px;
+            border-radius: 10px;
+            width: 300px;
+            text-align: center;
+        }
+        h2 {
+            margin-bottom: 20px;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: none;
+            border-radius: 5px;
+            outline: none;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            background: #ff4f99;
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #e03e80;
+        }
+        .history {
+            text-align: left;
+            margin-top: 20px;
+            max-height: 150px;
+            overflow-y: auto;
+            border-top: 1px solid #ccc;
+            padding-top: 10px;
+        }
+        .history-item {
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Admin Login</h2>
+        <form id="loginForm">
+            <input type="text" id="username" placeholder="Enter username" required />
+            <input type="password" id="password" placeholder="Enter password" required />
+            <button type="submit">Log In</button>
+        </form>
+        <div class="history">
+            <h4>Login History</h4>
+            <div id="historyList"></div>
+        </div>
+    </div>
+
+    <script>
+        function loadHistory() {
+            const historyList = document.getElementById('historyList');
+            historyList.innerHTML = '';
+            let history = JSON.parse(localStorage.getItem('loginHistory')) || [];
+            history.forEach(entry => {
+                const div = document.createElement('div');
+                div.className = 'history-item';
+                div.textContent = `${entry.username} - ${entry.time}`;
+                historyList.appendChild(div);
+            });
+        }
+
+        function saveHistory(username) {
+            const history = JSON.parse(localStorage.getItem('loginHistory')) || [];
+            const now = new Date();
+            const time = now.toLocaleString();
+            history.unshift({ username, time });
+            if (history.length > 10) history.pop();
+            localStorage.setItem('loginHistory', JSON.stringify(history));
+            loadHistory();
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            if(username === 'admin' && password === 'admin123') {
+                alert('Admin login successful!');
+                localStorage.setItem('adminLoggedIn', 'true');
+                saveHistory(username);
+                window.location.href = 'index.html'; // Redirect after successful login
+            } else {
+                alert('Invalid credentials!');
+                saveHistory(username);
+            }
+            document.getElementById('loginForm').reset();
+        });
+
+        window.onload = loadHistory;
+    </script>
+</body>
+</html>
+
+
